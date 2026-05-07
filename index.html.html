@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bickram Baniya — Lecturer & Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1728;
+    --navy2: #112240;
+    --navy3: #1a3358;
+    --gold: #c9a84c;
+    --gold-light: #e6c76a;
+    --cream: #f5efe3;
+    --cream2: #ede4d3;
+    --text: #e8dfc8;
+    --text-muted: #9aA6b8;
+    --accent: #4a9eca;
+    --border: rgba(201,168,76,0.18);
+    --border2: rgba(201,168,76,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11,23,40,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 2rem 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(74,158,202,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 70%, rgba(201,168,76,0.05) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border2);
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.2em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-chip:hover { border-color: var(--gold); color: var(--gold-light); }
+  .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.7; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 2rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+  }
+  .divider {
+    width: 50px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1rem 0 2.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text { color: var(--text-muted); line-height: 1.85; }
+  .about-text p { margin-bottom: 1.2rem; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    background: rgba(255,255,255,0.025);
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border2); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--navy); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border2);
+  }
+  .tl-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .tl-dot {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: var(--navy);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tl-dot::after {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .tl-body {
+    flex: 1;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.3rem 1.6rem;
+    transition: border-color 0.2s;
+  }
+  .tl-body:hover { border-color: var(--border2); }
+  .tl-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .tl-org { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+  .tl-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.8rem;
+  }
+  .tl-body ul { padding-left: 1.1rem; }
+  .tl-body li { font-size: 13.5px; color: var(--text-muted); margin-bottom: 4px; line-height: 1.6; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--navy2); }
+  .edu-grid { display: grid; gap: 1.2rem; }
+  .edu-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    background: rgba(255,255,255,0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .edu-card:hover { border-color: var(--border2); background: rgba(255,255,255,0.04); }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+  .edu-inst { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+  .edu-note { font-size: 13px; color: var(--text-muted); }
+  .edu-year {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--navy); }
+  .research-card {
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 2rem 2.4rem;
+    background: rgba(201,168,76,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .research-card::before {
+    content: '"';
+    position: absolute;
+    top: -10px;
+    right: 30px;
+    font-size: 120px;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    opacity: 0.08;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .research-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+  .research-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: rgba(201,168,76,0.12);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .research-body { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy2); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-group h3 {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    font-size: 12.5px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--gold); color: var(--cream); }
+
+  /* ── AWARDS ── */
+  #awards { background: var(--navy); }
+  .award-list { display: flex; flex-direction: column; gap: 1rem; }
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.02);
+  }
+  .award-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(201,168,76,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .award-icon svg { width: 17px; height: 17px; color: var(--gold); }
+  .award-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+  .footer-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .about-grid, .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .edu-card { flex-direction: column; gap: 0.5rem; }
+    .nav-links { display: none; }
+    h1 { font-size: 2.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Bickram Baniya</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#mbs">MBS Finance</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Lecturer · Researcher · MBS Finance · Economics</div>
+    <h1>Bickram<br><span>Baniya</span></h1>
+    <p class="hero-subtitle">MBS Finance (CGPA 3.42) · Environmental Economics · Corporate Finance · Quantitative Research</p>
+    <div class="hero-contacts">
+      <a class="contact-chip" href="mailto:Bickram.baniya@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Bickram.baniya@gmail.com
+      </a>
+      <a class="contact-chip" href="tel:+9779861345026">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 1.09h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.61 5.61l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15z"/></svg>
+        +977-9861345026
+      </a>
+      <span class="contact-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Dhapakhel, Lalitpur, Nepal
+      </span>
+    </div>
+    <a class="hero-cta" href="#about">
+      View Profile
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <h2>Professional Summary</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Goal-oriented academic professional with over 5 years of tertiary-level teaching experience in Economics, Accountancy, and Finance at NEB (+2) and undergraduate levels.</p>
+        <p>Holds an <strong style="color:var(--cream);font-weight:400;">MBS in Finance (CGPA 3.42)</strong> from St. Xavier's College, Kathmandu — a program grounding him in corporate finance, investment analysis, financial management, and strategic management. This qualification directly underpins his lecturing portfolio across multiple colleges.</p>
+        <p>Also pursuing an MA in Economics (Tribhuvan University) specializing in Environmental and Natural Resource Economics. Skilled in quantitative research using SPSS, Python, and Power BI. Seeking lecturer, research associate, or academic coordination roles.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Teaching Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3.42</div>
+          <div class="stat-label">MBS Finance CGPA · St. Xavier's</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Institutions Served</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Postgraduate Qualifications</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MBS FINANCE SPOTLIGHT -->
+<section id="mbs" style="background: var(--navy2); padding: 90px 2rem;">
+  <div class="container">
+    <p class="section-label">Academic Highlight</p>
+    <h2>Master of Business Studies — Finance</h2>
+    <div style="background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(74,158,202,0.05) 100%); border: 1px solid var(--border2); border-radius: 14px; padding: 2.2rem 2.5rem; margin-bottom: 2rem;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.8rem;">
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; color:#fff; margin-bottom:6px;">St. Xavier's College, Maitighar, Kathmandu</div>
+          <div style="font-size:13px; color:var(--text-muted);">Tribhuvan University Affiliated · December 2021</div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div style="font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--gold);">3.42</div>
+          <div style="font-size:12px; color:var(--text-muted);">CGPA out of 4.0</div>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8; margin-bottom:1.6rem;">
+        The MBS in Finance is a rigorous postgraduate program that provided deep expertise in financial theory, quantitative methods, and business strategy. This qualification forms the academic backbone of Bickram's lecturing career across Financial Management, Corporate Finance, Investment, and Accounting at multiple undergraduate institutions.
+      </p>
+      <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+        <div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:1rem;">Core Areas of Study</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Corporate Finance &amp; Valuation
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Financial Management
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Investment Analysis &amp; Portfolio Mgmt
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Financial &amp; Management Accounting
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Strategic Management
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Business Research Methods
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Quantitative Methods &amp; Statistics
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-muted);">
+            <span style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></span> Organisational Behaviour &amp; HRM
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+      <div class="stat-card">
+        <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px;">Finance Expertise Applied At</div>
+        <div style="font-size:13px; color:var(--text-muted); line-height:1.8;">Republica College<br>Caspian Valley College<br>Nesfield International College<br>Omega International College</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px;">Finance Subjects Taught</div>
+        <div style="font-size:13px; color:var(--text-muted); line-height:1.8;">Financial Management<br>Corporate Finance<br>Investment &amp; Finance<br>Financial &amp; Mgmt Accounting</div>
+      </div>
+      <div class="stat-card">
+        <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:10px;">Finance Tools &amp; Methods</div>
+        <div style="font-size:13px; color:var(--text-muted); line-height:1.8;">Excel Financial Modelling<br>QuickBooks<br>SPSS · Power BI<br>Probit &amp; Regression Models</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Work History</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Lecturer — Accountancy &amp; Assistance Coordinator</div>
+          <div class="tl-org">Omega International College, Kumaripati, Lalitpur</div>
+          <div class="tl-date">February 2025 – Present</div>
+          <ul>
+            <li>Design and deliver Accountancy courses for NEB Class 11–12 students aligned with board exam requirements.</li>
+            <li>Coordinate academic and administrative activities across departments to ensure smooth institutional operations.</li>
+            <li>Act as liaison between students, faculty, and college management to address academic concerns.</li>
+            <li>Monitor student attendance, performance records, and progress reports to support timely interventions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Lecturer — Financial Management &amp; Corporate Finance</div>
+          <div class="tl-org">Republica College, Kumaripati, Lalitpur</div>
+          <div class="tl-date">February 2021 – February 2025</div>
+          <ul>
+            <li>Designed and delivered courses on financial management, investment analysis, and corporate finance.</li>
+            <li>Guided students in Excel-based financial modelling, data analysis, and report preparation.</li>
+            <li>Conducted academic research projects applying data interpretation and financial analysis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Lecturer — Investment and Finance</div>
+          <div class="tl-org">Nesfield International College, Lagankhel, Lalitpur</div>
+          <div class="tl-date">May 2022 – October 2024</div>
+          <ul>
+            <li>Taught Investment and Finance courses to undergraduate (BBS) students.</li>
+            <li>Mentored students on academic projects and professional development.</li>
+            <li>Developed interactive teaching methodologies to enhance learning outcomes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Lecturer — Financial and Management Accounting</div>
+          <div class="tl-org">Caspian Valley College, Kumaripati, Lalitpur</div>
+          <div class="tl-date">July 2021 – October 2024</div>
+          <ul>
+            <li>Delivered concept-based teaching in Financial and Management Accounting at Bachelor level.</li>
+            <li>Guided students through practical accounting problems, numerical exercises, and model tests.</li>
+            <li>Conducted assessments and supported exam preparation through revision classes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <div class="tl-role">Sales and Marketing Executive</div>
+          <div class="tl-org">Avia Club Nepal &amp; Avia Tours and Travels, Thamel, Kathmandu</div>
+          <div class="tl-date">February 2018 – January 2020</div>
+          <ul>
+            <li>Led B2B marketing initiatives by building partnerships with travel agencies and corporate clients.</li>
+            <li>Designed and executed marketing campaigns across digital and offline platforms.</li>
+            <li>Handled end-to-end client relations from lead generation to post-sale support.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Academic Background</p>
+    <h2>Education</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">MA in Economics</div>
+          <div class="edu-inst">Central Department of Economics, Tribhuvan University, Kirtipur</div>
+          <div class="edu-note">Specialization: Environmental &amp; Natural Resource Economics · Dissertation stage</div>
+        </div>
+        <div class="edu-year">Expected May 2025</div>
+      </div>
+
+      <div class="edu-card" style="border-color: var(--border2); background: rgba(201,168,76,0.04); flex-direction: column; gap: 1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:6px;">Primary Finance Qualification ★</div>
+            <div class="edu-degree">Master of Business Studies (Finance) — MBS</div>
+            <div class="edu-inst">St. Xavier's College, Maitighar, Kathmandu</div>
+            <div class="edu-note">Tribhuvan University Affiliated</div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div style="font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--gold);">3.42 <span style="font-size:0.85rem; color:var(--text-muted);">/ 4.0</span></div>
+            <div class="edu-year">December 2021</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--border); padding-top:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <span class="tag">Corporate Finance</span>
+          <span class="tag">Investment Analysis</span>
+          <span class="tag">Financial Management</span>
+          <span class="tag">Strategic Management</span>
+          <span class="tag">Business Research</span>
+          <span class="tag">Quantitative Methods</span>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Bachelor of Business Studies</div>
+          <div class="edu-inst">Nesfield International College, Lagankhel, Lalitpur</div>
+          <div class="edu-note">Aggregate: 51.35%</div>
+        </div>
+        <div class="edu-year">October 2017</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <p class="section-label">Academic Research</p>
+    <h2>Research</h2>
+    <div class="research-card">
+      <div class="research-title">Youth Perception of Electric Two-Wheelers in Nepal: Willingness to Pay Analysis</div>
+      <div class="research-meta">
+        <span class="tag">MA Dissertation</span>
+        <span class="tag">In Progress · 2024–2025</span>
+        <span class="tag">Tribhuvan University</span>
+      </div>
+      <p class="research-body">
+        This study examines the willingness to pay (WTP) for electric two-wheelers among Nepali youth using the
+        <strong style="color:var(--cream);font-weight:500;">Contingent Valuation Method (CVM)</strong> with a
+        double-bounded dichotomous choice elicitation format. Responses are analyzed using a
+        <strong style="color:var(--cream);font-weight:500;">binary probit regression model</strong> to identify
+        key determinants of WTP and estimate consumer surplus. The findings contribute to evidence-based policy
+        on sustainable transport transitions in emerging economies.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Capabilities</p>
+    <h2>Skills &amp; Competencies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <h3>Technical Tools</h3>
+        <div class="skill-list">
+          <span class="skill-pill">SPSS (100-hr certified)</span>
+          <span class="skill-pill">Python for Data Science</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">MS Excel</span>
+          <span class="skill-pill">QuickBooks</span>
+          <span class="skill-pill">PowerPoint</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Statistical Methods</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Probit Regression</span>
+          <span class="skill-pill">OLS / Matrix Algebra</span>
+          <span class="skill-pill">Contingent Valuation (CVM)</span>
+          <span class="skill-pill">Logit Models</span>
+          <span class="skill-pill">ML Estimation</span>
+          <span class="skill-pill">Panel Data</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Teaching &amp; Academic</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Curriculum Development</span>
+          <span class="skill-pill">NEB Exam Preparation</span>
+          <span class="skill-pill">Student Mentorship</span>
+          <span class="skill-pill">Academic Coordination</span>
+          <span class="skill-pill">Research Communication</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Domain Knowledge</h3>
+        <div class="skill-list">
+          <span class="skill-pill">Environmental Economics</span>
+          <span class="skill-pill">Natural Resource Econ.</span>
+          <span class="skill-pill">Corporate Finance</span>
+          <span class="skill-pill">Financial Management</span>
+          <span class="skill-pill">Market Research</span>
+          <span class="skill-pill">Policy Analysis</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <p class="section-label">Community &amp; Achievements</p>
+    <h2>Awards &amp; Volunteering</h2>
+    <div class="award-list">
+      <div class="award-item">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z"/></svg>
+        </div>
+        <p class="award-text">Volunteered in a three-month COVID relief program with the <strong style="color:var(--cream);font-weight:400;">Nepal Red Cross Society</strong>, providing frontline support during the pandemic.</p>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <p class="award-text">Participated in the <strong style="color:var(--cream);font-weight:400;">Nepal Red Cross Society post-COVID data collection</strong> and welfare assessment program, contributing to community health research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Bickram Baniya</div>
+  <div class="footer-sub">Lecturer · Researcher · Lalitpur, Nepal · Bickram.baniya@gmail.com</div>
+</footer>
+
+</body>
+</html>
